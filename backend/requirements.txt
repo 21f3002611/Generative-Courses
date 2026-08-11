@@ -2,5 +2,6 @@ fastapi
 uvicorn[standard]
 pydantic>=2.0
 groq
-python-dotenvsse-starlette
+python-dotenv
+sse-starlette
 supabase
