@@ -2,11 +2,11 @@
 
 Describe what you want to learn, get a full curriculum back — structured weeks, lessons, and quizzes, generated live and streamed to the browser as it's built.
 
-**Live demo:** _add your Vercel URL here after deploy_
-**Backend API:** _add your Render URL here after deploy_
+**Live demo:** https://generative-courses.vercel.app/
+**Backend API:** https://generative-courses-api.onrender.com
 
 ![Generative Courses screenshot](docs/screenshot.png)
-_(add a screenshot to `docs/screenshot.png` before pushing — recruiters read READMEs top to bottom, and a picture is worth more than the description below)_
+
 
 ## What it does
 
