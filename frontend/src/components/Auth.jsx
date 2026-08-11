@@ -5,22 +5,48 @@ import ChalkRule from "./ChalkRule";
 export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mode, setMode] = useState("signin"); // "signin" | "signup"
+  const [mode, setMode] = useState("signin");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [checkEmail, setCheckEmail] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
     setLoading(true);
 
-    const { error } =
-      mode === "signup"
-        ? await supabase.auth.signUp({ email, password })
-        : await supabase.auth.signInWithPassword({ email, password });
+    if (mode === "signup") {
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      setLoading(false);
+      if (error) {
+        setError(error.message);
+      } else if (data.user && !data.session) {
+        // A user was created but no session came back — confirmation is required.
+        setCheckEmail(true);
+      }
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      setLoading(false);
+      if (error) setError(error.message);
+    }
+  }
 
-    setLoading(false);
-    if (error) setError(error.message);
+  if (checkEmail) {
+    return (
+      <div className="auth-shell">
+        <div className="auth-card">
+          <div className="auth-mark">Check your email</div>
+          <ChalkRule width={90} />
+          <p className="auth-tagline" style={{ marginTop: "0.85rem" }}>
+            We sent a confirmation link to <strong style={{ color: "var(--ink)" }}>{email}</strong>.
+            Click it, then come back and sign in.
+          </p>
+          <button className="auth-switch" onClick={() => { setCheckEmail(false); setMode("signin"); }}>
+            Back to sign in
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
